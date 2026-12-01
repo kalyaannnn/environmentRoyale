@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "clash-royale"
+version = "0.1.0"
+description = "Replay-graded tactical training environment for Verifiers backed by RoyaleSim"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = ["verifiers==0.4.1", "royalegym==0.1.28", "royalesim==0.1.48"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.urls]
+Repository = "https://github.com/kalyaannnn/environmentRoyale"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/clash_royale"]
