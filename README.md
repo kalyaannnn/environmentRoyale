@@ -89,10 +89,9 @@ multi-action plans. A scenario enters the dataset only if:
    different submitted play or would precede the start are omitted.
 
 The split is by family and archetype lineage. Each family has six train and
-four eval lineages for 36 train and 24 eval scenarios. The generator rejects
-known v9 seed IDs, template names, and exact initial unit-coordinate signatures
-using an offline-derived blocklist. It reads only its own recipes and engine
-runtime when regenerating:
+four eval lineages for 36 train and 24 eval scenarios. To regenerate the
+dataset from this project's recipes and the pinned simulator, run the generator
+from the repository root.
 
 ```sh
 uv run python -m clash_royale.generate_dataset --jobs 4
@@ -108,8 +107,13 @@ rows. The tests recheck all three gates on every shipped scenario.
 This is an unofficial Clash Royale training environment. The MIT license covers
 this repository's code and original scenarios.
 
-- Ishan Vepa and contributors inspired the mid-match task format and
-  replay-based grading. [RoyaleBench v9 source](https://github.com/ishanvepa/RoyaleBench/tree/e2a1dfa6e725ac7b435e607797cfdaaca32a0029)
+- RoyaleBench v9, by Ishan Vepa and contributors, informed the mid-match
+  format, replay-based grading, and tactical ideas such as kiting,
+  single-spell defense, and cycling to lethal. This project's generator
+  creates all 60 scenario configurations and their reference trajectories.
+  It uses an offline blocklist derived from v9 to exclude known upstream
+  seed IDs, template names, and exact starting-unit coordinate signatures.
+  [RoyaleBench v9 source](https://github.com/ishanvepa/RoyaleBench/tree/e2a1dfa6e725ac7b435e607797cfdaaca32a0029)
 - RoyaleSim, credited to the RoyaleGym contributors, is the Rust battle
   simulator that powers every rollout. [RoyaleSim](https://github.com/RoyaleGym/RoyaleSim) · [MIT license](https://github.com/RoyaleGym/RoyaleSim/blob/v0.1.48/LICENSE)
 - RoyaleGym provides the Python interface we use to set up, step, and replay
